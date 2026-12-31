@@ -15,6 +15,14 @@ st.write('The name on your smoothie will be:', name_on_order)
 
 cnx=st.connection("snowflake")
 session= cnx.session()
+
+# streamlit_app.py
+
+df = cnx.query("SELECT * FROM mytable;", ttl="10m")
+
+for row in df.itertuples():
+    st.write(f"{row.NAME} has a :{row.PET}:")
+
 my_dataframe = session.table("smoothies.public.fruit_options").select(col('FRUIT_NAME'))
 #st.dataframe(data=my_dataframe, use_container_width=True)
 
